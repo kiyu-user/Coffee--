@@ -5,7 +5,7 @@ but with the support of
 AI (majority for Javascript gid),
 research, and video tutorials.
 Di ko software engineer,
-but I hope you liked it :)-->
+but I hope you like it :)-->
 <head>
     <meta charset="UTF-8">
     <title>Coffee?</title>
@@ -117,6 +117,10 @@ but I hope you liked it :)-->
             const formattedDate = new Date(dateInput.value).toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
             const chosenSnacks = document.getElementById("snackInput").value || "Not specified";
 
+            document.getElementById("summaryText").innerHTML = `<strong>Date:</strong> ${formattedDate}<br><strong>Drinks:</strong> ${chosenSnacks}`;
+                    confetti({ particleCount: 200, spread: 110, origin: { y: 0.6 } });
+                    transitionStage("fill-in-form", "stage-confirmed");
+
             fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -126,19 +130,13 @@ but I hope you liked it :)-->
                     Date: formattedDate, Snacks: chosenSnacks
                 })
             })
-            .then(async (response) => {
+            .then((response) => {
                 if (response.status == 200) {
-                    document.getElementById("summaryText").innerHTML = `<strong>Date:</strong> ${formattedDate}<br><strong>Drinks:</strong> ${chosenSnacks}`;
-                    confetti({ particleCount: 200, spread: 110, origin: { y: 0.6 } });
-                    transitionStage("fill-in-form", "stage-confirmed");
-                } else {
-                    alert("Try again");
-                    confirmBtn.disabled = false;
+                    console.error("Web3Forms error code:", response.status);
                 }
             })
-            .catch(() => {
-                alert("Form submission failed. Check internet connection.");
-                confirmBtn.disabled = false;
+            .catch((err) => {
+                console.error("Form submission failed. Check internet connection:", err);
             });
         });
     </script>
