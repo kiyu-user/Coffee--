@@ -40,7 +40,7 @@ body {
             text-align: center; 
             z-index: 5;
             width: 100%; 
-            max-width: 650px; 
+            max-width: 550px; 
             box-sizing: border-box;
             display: none; 
             transition: all 0.3s ease;
