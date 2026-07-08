@@ -1,0 +1,181 @@
+body {
+            background: url("images/Landscape.png") no-repeat center center fixed rgb(64, 143, 88);
+            background-size: cover;
+            height: 100vh;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            font-family: "Arial", sans-serif; 
+            overflow: hidden;
+        }
+
+        .image {
+            position: absolute; 
+            top: 54%; 
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.05);
+            transition: all 0.8s ease;
+            cursor: pointer; 
+            z-index: 1; 
+        }
+
+        .image:hover {
+            transform: translate(-50%, -49%) scale(1); 
+            filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.5)); 
+        }
+
+        .send-to-bg {
+            transform: translate(-52%, -52%) scale(1.6);
+            transition: transform 0.3s;
+            filter: drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+        }
+
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            border: 0.5px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 15px 35px; 
+            text-align: center; 
+            z-index: 5;
+            width: 100%; 
+            max-width: 500px; 
+            box-sizing: border-box;
+            display: none; 
+            transition: all 0.3s ease;
+        }
+
+        .content-card.show { 
+            display: block; 
+        }
+
+        #question, #question1 {
+            font-size: 23px;
+            margin-top: 9px;
+        }
+        
+        #yesButton, #noButton {
+            font-size: 16px; 
+            border-radius: 50px; 
+            color: white;
+            background: rgba(255, 255, 255, 0.2); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+            backdrop-filter: blur(5px);
+            padding: 14px 30px; 
+            margin: 2px 9px; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+
+        #yesButton:hover, #noButton:hover {
+            background: rgba(255, 255, 255, 0.2); 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        #disclaimer { 
+            font-size: 10px; 
+            color: #ffffffc0; 
+            margin-bottom: 15px; 
+        }
+
+        #label {
+            font-size: 13px;
+            color: white;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+
+        .confirm-btn-layout { 
+            width: 100%; 
+            font-weight: bold; 
+            border-radius: 12px;
+            font-size: 18px; 
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.2); 
+            backdrop-filter: blur(5px);
+            padding: 15px 30px; 
+            margin: 10px 0px; 
+            cursor: pointer;
+        }
+
+        .confirm-btn-hover:hover { 
+            transform: scale(0.98); 
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
+        }
+
+        .content-card:has(#stage-confirmed.stage-active) { 
+            max-width: 405px;
+            max-height: 400px; 
+        }
+
+        .stage {
+            display: none;
+            color: white; 
+            transform: scale(1);
+            transition: opacity 0.4s, transform 0.4s; 
+        }
+
+        .stage-active { 
+            display: block; 
+        }
+
+        .form-container h2 {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .form-container label { 
+            display: block; 
+            color: white; 
+            margin-bottom: 5px; 
+            text-align: left; 
+        }
+        
+        .form-container input, .form-container select {
+            width: 100%;  
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border-radius: 8px;
+            border: 1px solid gray; 
+            background: rgba(0, 0, 0, 0.6); 
+            color: gray; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            cursor: pointer;
+        }
+
+        #summaryText {
+            font-size: 18px; 
+            color: white;
+            line-height: 1.6; 
+            margin-top: 15px; 
+            text-align: left;
+        }
+
+        #dateTimeInput::-webkit-calendar-picker-indicator { 
+            filter: invert(0.5); 
+            cursor: pointer; 
+            margin-right: -3px; 
+        }
+        
+        #dateTimeInput::-webkit-date-and-time-value { 
+            text-transform: uppercase; 
+        }
+
+        #dino {
+            position: fixed;
+            bottom: 0px; 
+            right: 45px;  
+            height: 45px; 
+        }
+        
+        #dino:hover {
+            transform: translate(-430%, -290%) scale(12); 
+            transition: transform 0.5s ease;
+        }

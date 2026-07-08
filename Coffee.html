@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<!--Note: This was built by me (Kii),
+but with the support of
+AI (majority for Javascript gid),
+research, and video tutorials.
+Di ko software engineer,
+but I hope you liked it :)-->
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee?</title>
+    <link rel="icon" href="images/Coffeebean.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="image" id="coffeebean">
+        <img src="images/Coffeebean.png" height="250px">
+    </div>
+
+    <div id="content" class="content-card">
+        <div id="stage-question" class="stage stage-active">
+            <h2 id="question">Hello! Will you...</h2>
+            <img src="images/Coffee.png" height="155">
+            <h2 id="question1">get coffee with me??</h2>
+            <button id="yesButton">YES</button>
+            <button id="noButton">NO</button>
+            <p id="disclaimer">DISCLAIMER: This is just a friendly invite, no feelings involved! Food and drinks are on me.
+            </p>
+        </div>
+
+        <form id="fill-in-form" class="stage form-container">
+            <h2>Platonic Coffee Date</h2>
+
+            <p id="label">Date & Time:</p>
+            <input type="date" id="dateTimeInput" required>
+
+            <p id="label">Drink you prefer?</p>
+            <input type="text" id="snackInput" placeholder="e.g., Latte, Americano, Cappuccino" required>
+
+            <button type="submit" id="confirmBookingBtn" class="confirm-btn-hover confirm-btn-layout">Confirm</button>
+        </form>
+
+        <div id="stage-confirmed" class="stage">
+            <h2>Yay! Coffee date it is :)</h2>
+            <p id="summaryText"></p>
+            <p class="see-you-text">See you!!!</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const coffeebean = document.getElementById("coffeebean");
+        const contentBox = document.getElementById("content");
+        const dateInput = document.getElementById("dateTimeInput");
+        const noButton = document.getElementById("noButton");
+        const yesButton = document.getElementById("yesButton");
+        const fillinform = document.getElementById("fill-in-form");
+
+        const today = new Date();
+        const formattedToday = today.toISOString().split("T")[0];
+        dateInput.min = formattedToday;
+        dateInput.max = `${today.getFullYear()}-12-31`;
+        
+        function transitionStage(hideId, showId) {
+            const current = document.getElementById(hideId);
+            const next = document.getElementById(showId);
+            current.style.opacity = "0";
+            current.style.transform = "scale(0.95)";
+            setTimeout(() => {
+                current.classList.remove("stage-active");
+                next.classList.add("stage-active");
+                next.offsetHeight; 
+                next.style.opacity = "1";
+                next.style.transform = "scale(1)";
+            }, 400);
+        }
+
+        coffeebean.addEventListener("click", () => {
+            coffeebean.classList.add("send-to-bg"); 
+            setTimeout(() => {
+                contentBox.classList.add("show");
+                document.getElementById("stage-question").style.opacity = "1";
+                document.getElementById("stage-question").style.transform = "scale(1)";
+            }, 300); 
+        });
+
+        let isEvadeModeActive = false; 
+        function moveNoButton() {
+            const rect = noButton.getBoundingClientRect();
+            const padding = 10;
+            const minX = -rect.left + padding, maxX = window.innerWidth - rect.right - padding;
+            const minY = -rect.top + padding, maxY = window.innerHeight - rect.bottom - padding;
+            noButton.style.transform = `translate(${Math.random() * (maxX - minX) + minX}px, ${Math.random() * (maxY - minY) + minY}px)`;
+        }
+
+        noButton.addEventListener("click", () => { if (!isEvadeModeActive) { isEvadeModeActive = true; moveNoButton(); } });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!isEvadeModeActive) return;
+            const rect = noButton.getBoundingClientRect();
+            if (Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2)) < 60) moveNoButton();
+        });
+
+        yesButton.addEventListener("click", () => transitionStage("stage-question", "fill-in-form"));
+        dateInput.addEventListener("click", function() { try { this.showPicker(); } catch(err){} });
+
+        fillinform.addEventListener("submit", function(e) {
+            e.preventDefault(); 
+            if (!dateInput.value) return alert("Please select a date!");
+
+            const confirmBtn = document.getElementById("confirmBookingBtn");
+            confirmBtn.disabled = true;
+
+            const formattedDate = new Date(dateInput.value).toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+            const chosenSnacks = document.getElementById("snackInput").value || "Not specified";
+
+            fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                    access_key: "3df8e90b-a6e4-4667-ba4e-5872438a7f2c",
+                    subject: "GIN SABAT NA NI T-REX!!!",
+                    Date: formattedDate, Snacks: chosenSnacks
+                })
+            })
+            .then(async (response) => {
+                if (response.status == 200) {
+                    document.getElementById("summaryText").innerHTML = `<strong>Date:</strong> ${formattedDate}<br><strong>Drinks:</strong> ${chosenSnacks}`;
+                    confetti({ particleCount: 200, spread: 110, origin: { y: 0.6 } });
+                    transitionStage("fill-in-form", "stage-confirmed");
+                } else {
+                    alert("Try again");
+                    confirmBtn.disabled = false;
+                }
+            })
+            .catch(() => {
+                alert("Form submission failed. Check internet connection.");
+                confirmBtn.disabled = false;
+            });
+        });
+    </script>
+
+    <img src="images/Dinosaur.png" id="dino">
+</body>
+</html>
